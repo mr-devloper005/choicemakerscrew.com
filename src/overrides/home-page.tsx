@@ -1,3 +1,4 @@
+import { LatestArticlesSection } from '@/components/seo/crawl-links'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Clock, TrendingUp } from 'lucide-react'
 import { NavbarShell } from '@/components/shared/navbar-shell'
@@ -54,7 +55,7 @@ function CategoryBadge({ label }: { label: string }) {
 function HeroCard({ post }: { post: SitePost }) {
   return (
     <Link
-      href={`/articles/${post.slug}`}
+      href={`/article/${post.slug}`}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(232,168,50,0.18)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden">
@@ -102,7 +103,7 @@ function HeroCard({ post }: { post: SitePost }) {
 function SideCard({ post }: { post: SitePost }) {
   return (
     <Link
-      href={`/articles/${post.slug}`}
+      href={`/article/${post.slug}`}
       className="group flex gap-4 rounded-xl border border-white/6 bg-card/60 p-4 transition-all duration-200 hover:border-[rgba(232,168,50,0.15)] hover:bg-card"
     >
       <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg">
@@ -138,7 +139,7 @@ function SideCard({ post }: { post: SitePost }) {
 function GridCard({ post }: { post: SitePost }) {
   return (
     <Link
-      href={`/articles/${post.slug}`}
+      href={`/article/${post.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(232,168,50,0.18)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
     >
       <div className="relative aspect-[16/9] overflow-hidden">
@@ -180,7 +181,7 @@ function GridCard({ post }: { post: SitePost }) {
 function ListCard({ post, index }: { post: SitePost; index: number }) {
   return (
     <Link
-      href={`/articles/${post.slug}`}
+      href={`/article/${post.slug}`}
       className="group flex items-start gap-4 rounded-xl border border-white/6 p-4 transition-all duration-200 hover:border-[rgba(232,168,50,0.15)] hover:bg-card"
     >
       <span className="mt-0.5 shrink-0 font-display text-2xl font-bold text-[rgba(232,168,50,0.25)] tabular-nums leading-none">
@@ -254,7 +255,7 @@ export async function HomePageOverride() {
                     <SideCard key={post.id} post={post} />
                   ))}
                   <Link
-                    href="/articles"
+                    href="/article"
                     className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[rgb(232,168,50)] hover:gap-2.5 transition-all duration-150"
                   >
                     View all articles
@@ -280,7 +281,7 @@ export async function HomePageOverride() {
               </h2>
             </div>
             <Link
-              href="/articles"
+              href="/article"
               className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[rgb(232,168,50)] hover:gap-2.5 transition-all duration-150"
             >
               Browse all
@@ -338,7 +339,7 @@ export async function HomePageOverride() {
                     Start Reading Free
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href="/articles" className="btn-ghost">
+                  <Link href="/article" className="btn-ghost">
                     Browse Articles
                   </Link>
                 </div>
@@ -385,6 +386,7 @@ export async function HomePageOverride() {
         </div>
       </section>
 
+      <LatestArticlesSection />
       <Footer />
     </div>
   )

@@ -5,7 +5,7 @@ export const FOOTER_OVERRIDE_ENABLED = true
 
 const FOOTER_SECTIONS = {
   Solutions: [
-    { label: 'Articles', href: '/articles' },
+    { label: 'Articles', href: '/article' },
     { label: 'Search', href: '/search' },
     { label: 'About', href: '/about' },
   ],
